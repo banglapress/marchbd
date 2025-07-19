@@ -1,7 +1,7 @@
 // app/page.jsx
 "use client";
 import { useState, useEffect } from "react";
-import { FiMenu, FiX, FiSearch, FiUser, FiBookmark, FiShare2, FiMail, FiPhone, FiClock, FiArrowRight } from "react-icons/fi";
+import { FiMenu, FiX, FiSearch, FiUser, FiBookmark, FiShare2, FiMail, FiPhone, FiClock, FiEdit2, FiArrowRight } from "react-icons/fi";
 
 export default function NewsPortal() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,55 +17,111 @@ export default function NewsPortal() {
   }, []);
 
   const categories = [
-    { name: "Politics", color: "bg-red-100 text-red-800" },
-    { name: "Business", color: "bg-blue-100 text-blue-800" },
-    { name: "Technology", color: "bg-indigo-100 text-indigo-800" },
-    { name: "Health", color: "bg-emerald-100 text-emerald-800" },
-    { name: "Entertainment", color: "bg-purple-100 text-purple-800" },
-    { name: "Sports", color: "bg-amber-100 text-amber-800" },
-    { name: "Science", color: "bg-cyan-100 text-cyan-800" },
-    { name: "Travel", color: "bg-orange-100 text-orange-800" },
+    { 
+      name: "রাজনীতি", 
+      color: "bg-red-100 text-red-800",
+      news: [
+        { title: "জাতীয় সংসদে বাজেট অধিবেশন শুরু", time: "২ ঘণ্টা আগে" },
+        { title: "প্রধানমন্ত্রীর যুক্তরাষ্ট্র সফরের প্রস্তুতি", time: "৫ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "অর্থনীতি", 
+      color: "bg-blue-100 text-blue-800",
+      news: [
+        { title: "বৈদেশিক মুদ্রার রিজার্ভ বেড়ে ৪৫ বিলিয়ন ডলার", time: "৩ ঘণ্টা আগে" },
+        { title: "শেয়ারবাজারে সূচক বেড়েছে ১৫ পয়েন্ট", time: "৭ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "প্রযুক্তি", 
+      color: "bg-indigo-100 text-indigo-800",
+      news: [
+        { title: "বাংলাদেশে প্রথম ৫জি নেটওয়ার্ক চালু", time: "১ ঘণ্টা আগে" },
+        { title: "সরকারি ডিজিটাল সেবায় নতুন অ্যাপ চালু", time: "৪ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "স্বাস্থ্য", 
+      color: "bg-emerald-100 text-emerald-800",
+      news: [
+        { title: "বর্ষায় ডেঙ্গু প্রতিরোধে বিশেষ নির্দেশনা", time: "২ ঘণ্টা আগে" },
+        { title: "রাজধানীতে নতুন হাসপাতাল উদ্বোধন", time: "৬ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "খেলাধুলা", 
+      color: "bg-amber-100 text-amber-800",
+      news: [
+        { title: "বাংলাদেশ বনাম ভারত ক্রিকেট সিরিজের সূচি", time: "৩ ঘণ্টা আগে" },
+        { title: "ফুটবল প্রিমিয়ার লিগের নতুন মৌসুম শুরু", time: "৮ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "আন্তর্জাতিক", 
+      color: "bg-cyan-100 text-cyan-800",
+      news: [
+        { title: "মধ্যপ্রাচ্যে শান্তি আলোচনা জোরদার", time: "৪ ঘণ্টা আগে" },
+        { title: "ইউক্রেন সংকটে জাতিসংঘের জরুরি বৈঠক", time: "৯ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "শিক্ষা", 
+      color: "bg-purple-100 text-purple-800",
+      news: [
+        { title: "এইচএসসি পরীক্ষার রুটিন প্রকাশ", time: "২ ঘণ্টা আগে" },
+        { title: "বিশ্ববিদ্যালয় ভর্তি পরীক্ষার নতুন নীতিমালা", time: "৫ ঘণ্টা আগে" }
+      ]
+    },
+    { 
+      name: "বিনোদন", 
+      color: "bg-pink-100 text-pink-800",
+      news: [
+        { title: "ঈদ উপলক্ষে নতুন চলচ্চিত্র মুক্তি", time: "৩ ঘণ্টা আগে" },
+        { title: "জাতীয় চলচ্চিত্র পুরস্কার ঘোষণা", time: "৭ ঘণ্টা আগে" }
+      ]
+    }
   ];
   
   const trendingNews = [
     {
       id: 1,
-      title: "Global Climate Summit Reaches Historic Agreement",
-      excerpt: "World leaders agree on ambitious targets to combat climate change by 2030",
-      category: "Politics",
-      date: "2 hours ago",
+      title: "বন্যার্তদের সাহায্যে প্রধানমন্ত্রীর বিশেষ তহবিল",
+      excerpt: "দেশের উত্তরাঞ্চলে বন্যা পরিস্থিতির অবনতির প্রেক্ষিতে প্রধানমন্ত্রী শেখ হাসিনা ১০০ কোটি টাকার বিশেষ তহবিল ঘোষণা করেছেন",
+      category: "রাজনীতি",
+      date: "২ ঘণ্টা আগে",
       image: "bg-gradient-to-r from-blue-600 to-cyan-500"
     },
     {
       id: 2,
-      title: "Tech Giant Unveils Revolutionary AI Assistant",
-      excerpt: "New AI system can understand and respond to complex human emotions",
-      category: "Technology",
-      date: "4 hours ago",
+      title: "মেট্রোরেলের দ্বিতীয় ধাপের কাজ শুরু",
+      excerpt: "ঢাকার উত্তরায় মেট্রোরেলের দ্বিতীয় ধাপের নির্মাণকাজ আনুষ্ঠানিকভাবে শুরু হয়েছে। এর মাধ্যমে রাজধানীর যানজট নিরসনে নতুন মাত্রা যোগ হবে বলে আশা করা হচ্ছে",
+      category: "অর্থনীতি",
+      date: "৪ ঘণ্টা আগে",
       image: "bg-gradient-to-r from-purple-600 to-indigo-700"
     },
     {
       id: 3,
-      title: "Breakthrough in Renewable Energy Storage",
-      excerpt: "Scientists develop battery technology that could revolutionize clean energy",
-      category: "Science",
-      date: "6 hours ago",
+      title: "বঙ্গবন্ধু স্যাটেলাইট-২ উৎক্ষেপণের প্রস্তুতি",
+      excerpt: "২০২৫ সালের মধ্যে বঙ্গবন্ধু স্যাটেলাইট-২ উৎক্ষেপণের লক্ষ্যে প্রস্তুতি সম্পন্ন করেছে বাংলাদেশ স্যাটেলাইট কোম্পানি লিমিটেড",
+      category: "প্রযুক্তি",
+      date: "৬ ঘণ্টা আগে",
       image: "bg-gradient-to-r from-green-600 to-emerald-700"
     },
     {
       id: 4,
-      title: "Stock Markets Reach All-Time High",
-      excerpt: "Global markets surge as economic recovery exceeds expectations",
-      category: "Business",
-      date: "8 hours ago",
+      title: "করোনার নতুন ধরন শনাক্ত, স্বাস্থ্য মন্ত্রণালয়ের সতর্কতা",
+      excerpt: "দেশে করোনাভাইরাসের নতুন একটি ধরন শনাক্ত হওয়ায় স্বাস্থ্য মন্ত্রণালয় সতর্কতা জারি করেছে",
+      category: "স্বাস্থ্য",
+      date: "৮ ঘণ্টা আগে",
       image: "bg-gradient-to-r from-yellow-600 to-amber-600"
     },
     {
       id: 5,
-      title: "New Study Reveals Benefits of Mediterranean Diet",
-      excerpt: "Research confirms significant health improvements for participants",
-      category: "Health",
-      date: "10 hours ago",
+      title: "বাংলাদেশ ক্রিকেট দলের নতুন কোচ নিযুক্ত",
+      excerpt: "বাংলাদেশ জাতীয় ক্রিকেট দলের নতুন প্রধান কোচ হিসেবে অস্ট্রেলিয়ার স্টুয়ার্ট ল নাম ঘোষণা করেছে বাংলাদেশ ক্রিকেট বোর্ড",
+      category: "খেলাধুলা",
+      date: "১০ ঘণ্টা আগে",
       image: "bg-gradient-to-r from-red-600 to-orange-500"
     }
   ];
@@ -73,43 +129,52 @@ export default function NewsPortal() {
   const featuredArticles = [
     {
       id: 1,
-      title: "The Future of Work: Remote vs Hybrid Models",
-      excerpt: "How companies are redefining workplace flexibility in the post-pandemic era",
-      category: "Business",
-      date: "May 15, 2024",
-      author: "Sarah Johnson",
-      readTime: "8 min read",
+      title: "জলবায়ু পরিবর্তনের প্রভাব মোকাবিলায় বাংলাদেশের উদ্যোগ",
+      excerpt: "সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি ও জলবায়ু পরিবর্তনের বিরূপ প্রভাব মোকাবিলায় বাংলাদেশের নেওয়া পদক্ষেপগুলোর বিশ্লেষণ",
+      category: "পরিবেশ",
+      date: "মে ১৫, ২০২৪",
+      author: "আনিসুর রহমান",
+      readTime: "৮ মিনিটের পড়া",
       image: "bg-gradient-to-r from-blue-400 to-cyan-300"
     },
     {
       id: 2,
-      title: "Urban Farming Revolution in Major Cities",
-      excerpt: "How vertical farms are solving food security challenges in metropolitan areas",
-      category: "Science",
-      date: "May 14, 2024",
-      author: "Michael Chen",
-      readTime: "10 min read",
+      title: "ডিজিটাল বাংলাদেশের যাত্রা: অর্জন ও চ্যালেঞ্জ",
+      excerpt: "ডিজিটাল বাংলাদেশ গঠনের লক্ষ্যে গত দেড় দশকে সরকারের নেওয়া বিভিন্ন পদক্ষেপ এবং ভবিষ্যতের চ্যালেঞ্জ নিয়ে বিশেষ প্রতিবেদন",
+      category: "প্রযুক্তি",
+      date: "মে ১৪, ২০২৪",
+      author: "তানভীর আহমেদ",
+      readTime: "১০ মিনিটের পড়া",
       image: "bg-gradient-to-r from-green-500 to-teal-400"
     },
     {
       id: 3,
-      title: "The Renaissance of Independent Cinema",
-      excerpt: "Streaming platforms are fueling a new wave of creative filmmaking",
-      category: "Entertainment",
-      date: "May 13, 2024",
-      author: "Emma Rodriguez",
-      readTime: "6 min read",
+      title: "নদীভাঙন: প্রতিবছর ঘর হারাচ্ছে হাজারো পরিবার",
+      excerpt: "বাংলাদেশের উত্তরাঞ্চলে নদীভাঙনের তীব্রতা বৃদ্ধি পাওয়ায় প্রতি বছর হাজারো পরিবার তাদের বসতভিটা হারাচ্ছে",
+      category: "সমাজ",
+      date: "মে ১৩, ২০২৪",
+      author: "নুসরাত জাহান",
+      readTime: "৬ মিনিটের পড়া",
       image: "bg-gradient-to-r from-purple-500 to-pink-400"
     }
   ];
   
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 font-bangla">
+      {/* Google Fonts import */}
+      <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet" />
+      
+      <style jsx global>{`
+        body {
+          font-family: 'Noto Serif Bengali', serif;
+        }
+      `}</style>
+      
       {/* Top Announcement Bar */}
       <div className="bg-gray-900 text-white py-2 text-center text-sm">
         <div className="container mx-auto px-4">
-          Breaking: Major breakthrough in quantum computing announced by research team → 
-          <a href="#" className="ml-2 font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">Read More</a>
+          জরুরি: উত্তরাঞ্চলে বন্যা পরিস্থিতির অবনতি, বন্যার্তদের জন্য সাহায্যের আবেদন → 
+          <a href="#" className="ml-2 font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">বিস্তারিত</a>
         </div>
       </div>
       
@@ -120,9 +185,9 @@ export default function NewsPortal() {
             {/* Logo */}
             <div className="flex items-center">
               <div className="bg-gradient-to-r from-blue-600 to-cyan-500 w-10 h-10 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">N</span>
+                <span className="text-white font-bold text-xl">ম</span>
               </div>
-              <h1 className="ml-2 text-2xl font-bold text-gray-900">NewsPulse</h1>
+              <h1 className="ml-2 text-2xl font-bold text-gray-900">marchbd.com</h1>
             </div>
             
             {/* Desktop Navigation */}
@@ -136,7 +201,7 @@ export default function NewsPortal() {
                   {category.name}
                 </a>
               ))}
-              <a href="#" className="font-medium text-gray-700 hover:text-blue-600">More</a>
+              <a href="#" className="font-medium text-gray-700 hover:text-blue-600">আরও</a>
             </nav>
             
             {/* Right Actions */}
@@ -148,7 +213,7 @@ export default function NewsPortal() {
                 <FiSearch className="text-gray-600 w-5 h-5" />
               </button>
               <button className="hidden md:block bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity">
-                Subscribe
+                লগইন
               </button>
               <button 
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -165,7 +230,7 @@ export default function NewsPortal() {
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="Search for news, topics, or authors..."
+                  placeholder="খবর, বিষয় বা লেখক খুঁজুন..."
                   className="w-full p-4 pl-12 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
@@ -188,7 +253,7 @@ export default function NewsPortal() {
                 ))}
               </div>
               <button className="w-full mt-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 py-3 rounded-lg font-medium">
-                Subscribe Now
+                লগইন করুন
               </button>
             </div>
           )}
@@ -205,22 +270,22 @@ export default function NewsPortal() {
                 <div className="relative aspect-video bg-gradient-to-r from-blue-800 to-cyan-700">
                   <div className="absolute inset-0 flex items-end p-8 bg-gradient-to-t from-black/70 to-transparent">
                     <div className="text-white">
-                      <span className="bg-blue-600 text-xs font-semibold px-3 py-1 rounded-full uppercase">Exclusive</span>
+                      <span className="bg-blue-600 text-xs font-semibold px-3 py-1 rounded-full uppercase">এক্সক্লুসিভ</span>
                       <h2 className="mt-4 text-3xl md:text-4xl font-bold leading-tight max-w-2xl">
-                        Global Leaders Convene for Emergency Summit on Economic Recovery
+                        প্রধানমন্ত্রীর যুক্তরাষ্ট্র সফর: সম্ভাব্য বাণিজ্য চুক্তি নিয়ে আলোচনা
                       </h2>
                       <p className="mt-4 text-lg text-blue-100 max-w-2xl">
-                        World economic forum addresses inflation, supply chain issues, and sustainable growth strategies
+                        ওয়াশিংটনে বাংলাদেশ-যুক্তরাষ্ট্র দ্বিপক্ষীয় বাণিজ্য চুক্তি নিয়ে উচ্চ পর্যায়ের বৈঠক শুরু হয়েছে
                       </p>
                       <div className="mt-6 flex flex-wrap items-center gap-4">
                         <div className="flex items-center">
                           <div className="bg-gray-200 border-2 border-dashed rounded-xl w-10 h-10" />
                           <div className="ml-3">
-                            <p className="font-medium">David Wilson</p>
-                            <p className="text-xs text-blue-200">Chief Economics Correspondent</p>
+                            <p className="font-medium">রফিকুল ইসলাম</p>
+                            <p className="text-xs text-blue-200">মুখ্য প্রতিবেদক</p>
                           </div>
                         </div>
-                        <div className="text-sm text-blue-200">May 16, 2024 • 12 min read</div>
+                        <div className="text-sm text-blue-200">মে ১৬, ২০২৪ • ১২ মিনিটের পড়া</div>
                       </div>
                     </div>
                   </div>
@@ -231,8 +296,8 @@ export default function NewsPortal() {
             {/* Trending News */}
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-bold text-gray-900">Trending Now</h3>
-                <span className="text-blue-600 text-sm font-medium">Today</span>
+                <h3 className="text-xl font-bold text-gray-900">সর্বাধিক পঠিত</h3>
+                <span className="text-blue-600 text-sm font-medium">আজ</span>
               </div>
               
               <div className="space-y-6">
@@ -270,27 +335,46 @@ export default function NewsPortal() {
         {/* Categories Section */}
         <section className="mb-16">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">Explore Categories</h2>
-            <a href="#" className="text-blue-600 font-medium hover:underline flex items-center">
-              View All <FiArrowRight className="ml-1" />
-            </a>
+            <h2 className="text-2xl font-bold text-gray-900">ক্যাটাগরি অনুসারে</h2>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {categories.map((category, index) => (
-              <a 
+              <div 
                 key={index}
-                href="#"
-                className={`bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-shadow hover:-translate-y-1 transform transition-transform ${index === 0 ? 'ring-2 ring-blue-500' : ''}`}
+                className="bg-white rounded-2xl shadow-sm p-5 hover:shadow-md transition-shadow group"
               >
-                <div className="flex justify-center">
-                  <div className={`w-12 h-12 rounded-lg ${category.color.replace('text-', 'bg-').replace('800', '100')} flex items-center justify-center`}>
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
+                <div className="flex items-center">
+                  <div className={`w-10 h-10 rounded-lg ${category.color.replace('text-', 'bg-').replace('800', '100')} flex items-center justify-center`}>
+                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-6 h-6" />
                   </div>
+                  <h3 className="ml-3 text-lg font-bold text-gray-900">{category.name}</h3>
                 </div>
-                <h3 className="mt-4 font-semibold text-gray-900">{category.name}</h3>
-                <p className="mt-1 text-sm text-gray-500">24 new articles</p>
-              </a>
+                
+                <div className="mt-4 space-y-3">
+                  {category.news.map((item, idx) => (
+                    <a 
+                      key={idx} 
+                      href="#" 
+                      className="block text-gray-700 hover:text-blue-600 transition-colors"
+                    >
+                      <div className="flex items-start">
+                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-3 h-3 mt-1.5 mr-2"></div>
+                        <span className="line-clamp-2">{item.title}</span>
+                      </div>
+                      <div className="text-xs text-gray-500 ml-5">{item.time}</div>
+                    </a>
+                  ))}
+                </div>
+                
+                <a 
+                  href="#"
+                  className="mt-4 flex items-center text-blue-600 font-medium group-hover:underline"
+                >
+                  {category.name} এর সব খবর
+                  <FiArrowRight className="ml-1" />
+                </a>
+              </div>
             ))}
           </div>
         </section>
@@ -298,9 +382,9 @@ export default function NewsPortal() {
         {/* Featured Articles */}
         <section className="mb-16">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">Featured Articles</h2>
+            <h2 className="text-2xl font-bold text-gray-900">নির্বাচিত প্রতিবেদন</h2>
             <a href="#" className="text-blue-600 font-medium hover:underline flex items-center">
-              View All <FiArrowRight className="ml-1" />
+              সব দেখুন <FiArrowRight className="ml-1" />
             </a>
           </div>
           
@@ -344,43 +428,58 @@ export default function NewsPortal() {
           </div>
         </section>
         
-        {/* Newsletter Section */}
+        {/* Citizen Journalism Section */}
         <section className="mb-16">
-          <div className="bg-gradient-to-r from-blue-600 to-cyan-500 rounded-3xl overflow-hidden">
+          <div className="bg-gradient-to-r from-cyan-600 to-blue-500 rounded-3xl overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-10">
               <div className="text-white">
-                <h2 className="text-2xl md:text-3xl font-bold max-w-md">Stay Informed with Our Daily Newsletter</h2>
+                <h2 className="text-2xl md:text-3xl font-bold max-w-md">আপনার নিজের খবর লিখুন</h2>
                 <p className="mt-4 text-blue-100 max-w-md">
-                  Get the latest news, exclusive insights, and analysis delivered directly to your inbox every morning.
+                  আমরা জনসাংবাদিকতাকে উৎসাহিত করি। আপনার নিজের খবর, প্রতিবেদন, বা মতামত জমা দিন এবং তা প্রকাশ করুন।
                 </p>
-                <form className="mt-6">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="email"
-                      placeholder="Your email address"
-                      className="px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white flex-grow text-gray-900"
-                    />
-                    <button
-                      type="submit"
-                      className="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors whitespace-nowrap"
-                    >
-                      Subscribe
-                    </button>
-                  </div>
-                  <p className="mt-3 text-xs text-blue-200">
-                    By subscribing, you agree to our Privacy Policy and consent to receive updates.
-                  </p>
-                </form>
+                <div className="mt-8">
+                  <a
+                    href="/submit-story"
+                    className="px-8 py-4 bg-white text-cyan-600 font-bold rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center w-full md:w-auto"
+                  >
+                    <FiEdit2 className="mr-2" />
+                    খবর জমা দিন
+                  </a>
+                </div>
               </div>
               <div className="flex justify-center">
-                <div className="bg-white/20 backdrop-blur-sm rounded-xl p-8 max-w-xs">
-                  <div className="bg-white rounded-lg shadow-lg p-4">
-                    <div className="h-32 bg-gradient-to-r from-cyan-100 to-blue-100 rounded-lg"></div>
-                    <div className="mt-4">
-                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
-                      <div className="h-4 bg-gray-200 rounded w-full mb-2"></div>
-                      <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+                <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6 max-w-md">
+                  <div className="bg-white rounded-lg shadow-lg p-6">
+                    <div className="flex items-center mb-4">
+                      <FiEdit2 className="text-cyan-600 text-2xl mr-3" />
+                      <h3 className="text-xl font-bold text-gray-900">জনসাংবাদিকতা</h3>
                     </div>
+                    <ul className="space-y-3 text-gray-700">
+                      <li className="flex items-start">
+                        <div className="bg-cyan-100 text-cyan-600 rounded-full p-1 mr-3">
+                          <div className="bg-gray-200 border-2 border-dashed rounded-xl w-3 h-3"></div>
+                        </div>
+                        <span>স্থানীয় খবর ও ঘটনাবলী জানান</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-cyan-100 text-cyan-600 rounded-full p-1 mr-3">
+                          <div className="bg-gray-200 border-2 border-dashed rounded-xl w-3 h-3"></div>
+                        </div>
+                        <span>সামাজিক সমস্যা তুলে ধরুন</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-cyan-100 text-cyan-600 rounded-full p-1 mr-3">
+                          <div className="bg-gray-200 border-2 border-dashed rounded-xl w-3 h-3"></div>
+                        </div>
+                        <span>আপনার মতামত প্রকাশ করুন</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-cyan-100 text-cyan-600 rounded-full p-1 mr-3">
+                          <div className="bg-gray-200 border-2 border-dashed rounded-xl w-3 h-3"></div>
+                        </div>
+                        <span>ছবি বা ভিডিও সহ প্রতিবেদন জমা দিন</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -396,13 +495,16 @@ export default function NewsPortal() {
             <div>
               <div className="flex items-center">
                 <div className="bg-gradient-to-r from-blue-600 to-cyan-500 w-10 h-10 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">N</span>
+                  <span className="text-white font-bold text-xl">ম</span>
                 </div>
-                <h2 className="ml-2 text-xl font-bold">NewsPulse</h2>
+                <h2 className="ml-2 text-xl font-bold">marchbd.com</h2>
               </div>
               <p className="mt-4 text-gray-400 max-w-xs">
-                Delivering accurate, unbiased news with integrity since 2005. Our mission is to inform, educate, and inspire.
+                বাংলাদেশের অন্যতম প্রধান সংবাদ মাধ্যম, সত্য ও নির্মোহ সংবাদ পরিবেশনে অঙ্গীকারবদ্ধ।
               </p>
+              <div className="mt-6">
+                <p className="text-gray-500 font-medium">March Media PLC</p>
+              </div>
               <div className="mt-6 flex space-x-4">
                 {[1, 2, 3, 4].map((item) => (
                   <a 
@@ -417,7 +519,7 @@ export default function NewsPortal() {
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold mb-4">Categories</h3>
+              <h3 className="text-lg font-semibold mb-4">ক্যাটাগরি</h3>
               <ul className="space-y-3">
                 {categories.slice(0, 6).map((category, index) => (
                   <li key={index}>
@@ -431,9 +533,9 @@ export default function NewsPortal() {
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold mb-4">Company</h3>
+              <h3 className="text-lg font-semibold mb-4">কোম্পানি</h3>
               <ul className="space-y-3">
-                {['About Us', 'Careers', 'Contact', 'Advertise', 'Terms of Service', 'Privacy Policy'].map((item, index) => (
+                {['আমাদের সম্পর্কে', 'ক্যারিয়ার', 'যোগাযোগ', 'বিজ্ঞাপন', 'শর্তাবলী', 'গোপনীয়তা নীতি'].map((item, index) => (
                   <li key={index}>
                     <a href="#" className="text-gray-400 hover:text-white transition-colors">
                       {item}
@@ -444,19 +546,19 @@ export default function NewsPortal() {
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold mb-4">Contact</h3>
+              <h3 className="text-lg font-semibold mb-4">যোগাযোগ</h3>
               <ul className="space-y-4">
                 <li className="flex items-start">
                   <FiMail className="text-gray-400 mt-1 mr-3" />
-                  <span className="text-gray-400">contact@newspulse.com</span>
+                  <span className="text-gray-400">info@marchbd.com</span>
                 </li>
                 <li className="flex items-start">
                   <FiPhone className="text-gray-400 mt-1 mr-3" />
-                  <span className="text-gray-400">+1 (555) 123-4567</span>
+                  <span className="text-gray-400">+৮৮০ ২ ৫৫৫৫ ৬৬৬৬</span>
                 </li>
                 <li className="flex items-start">
                   <FiClock className="text-gray-400 mt-1 mr-3" />
-                  <span className="text-gray-400">Mon-Fri: 9AM-6PM EST</span>
+                  <span className="text-gray-400">শনি-বৃহস্পতি: সকাল ৯টা - রাত ৯টা</span>
                 </li>
               </ul>
             </div>
@@ -464,17 +566,17 @@ export default function NewsPortal() {
           
           <div className="mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-500 text-sm">
-              © 2024 NewsPulse Media. All rights reserved.
+              © ২০২৪ March Media PLC. সর্বস্বত্ব সংরক্ষিত।
             </p>
             <div className="mt-4 md:mt-0 flex space-x-6">
               <a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">
-                Privacy Policy
+                গোপনীয়তা নীতি
               </a>
               <a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">
-                Terms of Service
+                শর্তাবলী
               </a>
               <a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">
-                Cookie Policy
+                কুকি নীতি
               </a>
             </div>
           </div>
